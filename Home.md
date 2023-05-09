@@ -2,4 +2,4 @@ Welcome to the aiidalab-qe wiki!
 
 For developers:
 
-- [Version releases management]()
+- [New releases management](https://github.com/aiidalab/aiidalab-qe/wiki/Releases-management)
