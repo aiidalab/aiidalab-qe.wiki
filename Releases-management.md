@@ -6,6 +6,10 @@ To ensure that the upcoming releases are well-planned, we will document new big 
 
 This approach offers several advantages. First, we can continue working on new features without breaking the in-use release. Second, it will help trim down the list shown in the app manager so that users can easily see what they have installed (though this will require additional work on the app register filter to allow for the display of the latest patch of releases). Third, the new features will be foreseeable and tracked. Finally, the current release will become more robust and will not break any workflows, allowing reviewers (from MARVEL or Nicola M.) to use it at any time without issue.
 
-However, it is not entirely clear how we will manage the branches to support this approach. We will need to maintain two branches - one for published release support and one for upcoming releases. Although it is normal to find and fix trivial bugs during new feature implementation, separating out such bugs to the released supported branch will increase our workload by requiring another pull request. It will also make it harder to quickly complete new features. Furthermore, when it comes time to merge the branches for the new release, it will be quite challenging.
+We have the branch `support-v23.04.x` for commits that need to be cherry-picked to the stable version before the developing `v23.10.0` is released. 
 
-We do not want to treat QeApp as a large project, as it is ultimately an AiiDAlab app consisting only of GUI wrappers for some workflows. This is why we have opted for calendar versioning to encourage frequent development iterations. If we need to focus on cherry-picking commits and supporting two branches, it could potentially slow down our development pace.
+To bump version need to run with `--set-version` explicitly.
+
+```
+bumpver update --set-version v23.04.2 --dry
+```
