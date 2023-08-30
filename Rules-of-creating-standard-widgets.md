@@ -1,9 +1,18 @@
 ## Motivation
 
-Goals are:
-- Less error-prone when using widgets. 
-- Easy to develop widgets without using too many advanced traitlets features.
-- Easy to write unit tests for widgets.
+In principle, there is no need to create any widget class to wrap sub-widgets and construct a big one. All the widgets can exist independently with observers and callbacks to interact with other widgets.
+Then why do we need to bundle things together? Will this only complex thing and set a hurdle for new developers to start? 
+Before mentioning the cliche OOP philosophies, I list the final goal we are heading to:
+
+1. Less error-prone when using widgets in the app. 
+1. Easy to develop new widgets without using too many advanced traitlets features.
+1. Easy to write unit tests for widgets.
+
+The first one is also what I think is the initial motivation that led to the current situation we have many composite widgets now. As I know, there was a pre-mature stage of the app where widgets were in the notebook, and observers and callbacks were defined here and there in the same notebook. It totally makes sense that developers start from the simple case and build large things from the bottom up. 
+After that, the number of widgets grew and there was a refactoring to move widgets to modules and keep the notebook as simple as possible. At the same time, some fancy widgets were created for the common process of apps which are now some of them is in `aiidalab-widgets-base`, such as `WizardAppWdiget`. 
+When more parameters and logic between parameters were added to the app, especially the configuration step (that is step 2), widgets were distributed in one large step widget and we see a lot that callbacks were far from the place where the widget was initially defined. 
+Then it comes to the problem since some widgets are interacting with not only one widget/function but multiple of them. 
+Take `KpointSettings` as an example, it is a sub-widget of the configuration step. It is simple since it has only one value that need to set and read which is `kpoint_distance`. However, we encounter issues in that the value is not changed or set to the final workflow builder as expected. The reason is that the value depends on the protocol selected in the basic settings, the output is enabled/disabled based on whether we set the value different from the protocol value to trigger the override of the builder. Let alone the fact that there are more interactions, such as resetting the value or such as set the value from reading an existing calculation. The situation becomes quite convoluted with even such a simple case.
 
 ## Rules
 
